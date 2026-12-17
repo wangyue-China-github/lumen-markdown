@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file: https: http: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Lumen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="titlebar">
+    <div class="tb-left">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 12 4l7 15"/><path d="M8.2 13.5h7.6"/></svg>
+        </span>
+        <span class="brand-name">Lumen</span>
+      </div>
+      <span class="tb-divider"></span>
+      <div class="doc-title">
+        <span id="doc-name">未命名.md</span>
+        <span id="dirty-dot" class="dirty-dot" hidden title="有未保存的更改"></span>
+      </div>
+    </div>
+
+    <div class="tb-center">
+      <div class="mode-switch" id="mode-switch" role="tablist" aria-label="编辑模式">
+        <button class="mode-btn active" data-mode="wysiwyg" role="tab" title="所见即所得">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>所见即所得</span>
+        </button>
+        <button class="mode-btn" data-mode="source" role="tab" title="源码模式  Ctrl+/">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><path d="m13.5 5-3 14"/></svg>
+          <span>源码</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tb-right">
+      <button class="tb-btn icon" id="btn-export" title="导出为 PDF / HTML">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8A1.7 1.7 0 0 0 6.7 20h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg>
+      </button>
+      <button class="tb-btn accent" id="btn-insert" title="插入内容">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>插入</span>
+        <svg class="caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <button class="tb-btn icon active" id="btn-outline" title="大纲  Ctrl+Shift+O">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"/><path d="M8.5 6H20M8.5 12h11M8.5 18h8"/></svg>
+      </button>
+      <button class="tb-btn icon" id="btn-theme" title="切换主题  Ctrl+Shift+D">
+        <svg class="ic-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      </button>
+      <div class="win-controls">
+        <button id="win-min" title="最小化"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <button id="win-max" title="最大化"><svg class="ic-max" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/></svg><svg class="ic-restore" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="8" width="11" height="11" rx="2"/><path d="M8.5 8V6.5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 18.5 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-1.5"/></svg></button>
+        <button id="win-close" class="close" title="关闭"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="body">
+    <aside id="outline">
+      <div class="side-head">
+        <div class="side-tabs" id="side-tabs" role="tablist" aria-label="侧边栏">
+          <button class="side-tab active" data-side="outline" role="tab" title="文档大纲">大纲</button>
+          <button class="side-tab" data-side="files" role="tab" title="工作区文件">文件</button>
+        </div>
+        <span class="pill" id="outline-count">0</span>
+        <span class="pill" id="files-count" hidden>0</span>
+      </div>
+      <nav id="outline-list" aria-label="文档大纲"></nav>
+      <div id="files-panel" hidden>
+        <div class="folder-head" id="folder-head" hidden>
+          <div class="folder-name" id="folder-name" title="">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.8A1.8 1.8 0 0 1 4.8 5h4l1.7 1.8h8.7A1.8 1.8 0 0 1 21 8.6v8.6a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 17.2z"/></svg>
+            <span id="folder-label"></span>
+          </div>
+          <div class="folder-actions">
+            <button id="btn-new-file" title="新建文件">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5M12 11.5v5M9.5 14h5"/></svg>
+            </button>
+            <button id="btn-new-dir" title="新建文件夹">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.8A1.8 1.8 0 0 1 4.8 5h4l1.7 1.8h8.7A1.8 1.8 0 0 1 21 8.6v8.6a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 17.2z"/><path d="M12 10.5v6M9 13.5h6"/></svg>
+            </button>
+            <button id="btn-refresh-tree" title="刷新文件列表">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5V9h-4.5"/></svg>
+            </button>
+            <button id="btn-switch-folder" title="切换文件夹…">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.8A1.8 1.8 0 0 1 4.8 5h4l1.7 1.8h8.7A1.8 1.8 0 0 1 21 8.6v8.6a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 17.2z"/><path d="m10.5 13 2.5 2.5 2.5-2.5M13 15.5v-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="file-tree" id="file-tree" role="tree" aria-label="工作区文件"></div>
+        <div class="files-empty" id="files-empty">
+          <b>▤</b>
+          <div>还没有打开文件夹</div>
+          <button class="mini-primary" id="btn-open-folder">打开文件夹</button>
+          <span class="files-empty-hint">打开后可浏览、新建和整理文档</span>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <div id="editor-scroll">
+        <div id="paper">
+          <div id="editor" contenteditable="true" spellcheck="false" data-placeholder="开始写作，输入 # 创建标题，或用 / 之外的一切 Markdown 语法…"></div>
+          <textarea id="source" spellcheck="false" wrap="soft" hidden></textarea>
+        </div>
+        <div id="paper-tail"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer id="statusbar">
+    <div class="st-left">
+      <span class="st-item"><b id="st-words">0</b><span class="st-unit">字</span></span>
+      <span class="st-sep"></span>
+      <span class="st-item"><b id="st-chars">0</b><span class="st-unit">字符</span></span>
+      <span class="st-sep"></span>
+      <span class="st-item">约 <b id="st-min">1</b> 分钟读完</span>
+      <span class="st-sep"></span>
+      <span class="st-item st-mode" id="st-mode">所见即所得</span>
+    </div>
+    <div class="st-right">
+      <span class="save-state" id="st-save"><i class="st-dot"></i><span id="st-save-text">新文档</span></span>
+      <span class="st-sep"></span>
+      <span class="st-item">Markdown · UTF-8</span>
+    </div>
+  </footer>
+</div>
+
+<!-- Selection bubble -->
+<div id="bubble" hidden>
+  <button data-cmd="h1" title="一级标题  Ctrl+1"><span class="ic-text">H1</span></button>
+  <button data-cmd="h2" title="二级标题  Ctrl+2"><span class="ic-text">H2</span></button>
+  <button data-cmd="h3" title="三级标题  Ctrl+3"><span class="ic-text">H3</span></button>
+  <span class="bub-sep"></span>
+  <button data-cmd="bold" title="加粗  Ctrl+B"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg></button>
+  <button data-cmd="italic" title="斜体  Ctrl+I"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5h7M6 19h7M14.5 5l-5 14"/></svg></button>
+  <button data-cmd="strike" title="删除线  Ctrl+Shift+X"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M16 8.2C15.4 6.7 13.9 5.6 12 5.6c-2.2 0-3.8 1.2-3.8 2.9 0 1 .5 1.8 1.4 2.4M8 15.8c.6 1.5 2.1 2.6 4 2.6 2.2 0 3.8-1.2 3.8-2.9 0-1-.5-1.8-1.4-2.4M4.5 12h15"/></svg></button>
+  <button data-cmd="code" title="行内代码  Ctrl+Shift+E"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg></button>
+  <button data-cmd="link" title="链接  Ctrl+K"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></button>
+  <span class="bub-sep"></span>
+  <button data-cmd="quote" title="引用  Ctrl+Shift+Q"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 7H6v5h3.5c0 2.4-1.3 4-3.5 4.6M18 7h-3.5v5H18c0 2.4-1.3 4-3.5 4.6"/></svg></button>
+</div>
+
+<!-- Insert menu -->
+<div id="insert-menu" hidden>
+  <button data-insert="table"><span class="im-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M9 5v14M15 5v14"/></svg></span><span class="im-label">表格</span><kbd>Ctrl+T</kbd></button>
+  <button data-insert="code"><span class="im-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg></span><span class="im-label">代码块</span><kbd>Ctrl+Shift+C</kbd></button>
+  <button data-insert="image"><span class="im-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m21 15.5-4.5-4.5L7 20"/></svg></span><span class="im-label">图片</span><kbd>Ctrl+Shift+I</kbd></button>
+  <button data-insert="task"><span class="im-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="7" height="7" rx="2"/><path d="m5.5 8 1.4 1.4L9 6.8M14 8h6.5M3.5 16H11M14 16h6.5"/></svg></span><span class="im-label">任务列表</span></button>
+  <button data-insert="quote"><span class="im-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 7H6v5h3.5c0 2.4-1.3 4-3.5 4.6M18 7h-3.5v5H18c0 2.4-1.3 4-3.5 4.6"/></svg></span><span class="im-label">引用</span><kbd>Ctrl+Shift+Q</kbd></button>
+  <button data-insert="hr"><span class="im-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12h16M7 7.5h10M7 16.5h10" opacity=".45"/><path d="M4 12h16"/></svg></span><span class="im-label">分割线</span></button>
+</div>
+
+<!-- Export menu -->
+<div id="export-menu" hidden>
+  <button data-export="pdf" title="导出为 PDF · Ctrl+P">
+    <span class="im-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4v13A1.5 1.5 0 0 1 16.5 22h-9A1.5 1.5 0 0 1 6 20.5V5A1.5 1.5 0 0 1 7.5 3.5z"/><path d="M14 3.5v4h4"/><path d="M9 12.5h1.5a1.3 1.3 0 0 1 0 2.6H9zm0 2.6v2.4M13 12.5h2.2M13 14.8h1.8M13 17.5h2.2"/></svg></span>
+    <span class="im-label">导出为 PDF</span><kbd>Ctrl+P</kbd>
+  </button>
+  <button data-export="html" title="导出为独立 HTML 网页文件">
+    <span class="im-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><path d="m13.5 5-3 14"/></svg></span>
+    <span class="im-label">导出为 HTML</span><kbd>.html</kbd>
+  </button>
+</div>
+
+<!-- Modal -->
+<div id="modal-mask" hidden>
+  <div id="modal" role="dialog" aria-modal="true">
+    <div id="modal-title"></div>
+    <div id="modal-body"></div>
+    <div id="modal-actions"></div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="markdown.js"></script>
+<script src="editor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

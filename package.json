@@ -1,0 +1,64 @@
+{
+  "name": "lumen-markdown",
+  "productName": "Lumen",
+  "version": "1.0.0",
+  "description": "Lumen — 一个所见即所得的桌面 Markdown 编辑器",
+  "main": "main.js",
+  "author": "wangyue",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/markdown.test.js",
+    "shot": "node scripts/screenshot.js",
+    "pack": "electron-builder --win --dir",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.wangyue.lumen",
+    "productName": "Lumen",
+    "copyright": "Copyright © 2026 wangyue",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "print.js",
+      "package.json",
+      "app/**/*",
+      "assets/**/*",
+      "sample/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "Lumen-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lumen",
+      "runAfterFinish": true,
+      "language": "2052",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "artifactName": "Lumen-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
