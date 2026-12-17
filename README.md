@@ -25,7 +25,9 @@
 
 ## 下载安装
 
-前往本仓库的 [Releases](../../releases) 页面下载最新安装包：
+前往本仓库的 [Releases](../../releases) 页面下载最新安装包。
+
+### Windows
 
 1. 下载 `Lumen-Setup-<版本号>.exe`
 2. 双击运行，按向导选择安装位置（默认安装到当前用户目录，无需管理员权限）
@@ -34,6 +36,20 @@
 > 系统要求：Windows 10 / 11（64 位）。
 >
 > 当前安装包未进行代码签名，首次运行时 Windows SmartScreen 可能提示“Windows 已保护你的电脑”，点击“更多信息 → 仍要运行”即可。
+
+### macOS
+
+下载对应芯片的安装包：Apple Silicon（M 系列）用 `Lumen-<版本号>-arm64.dmg`，Intel 机型用 `Lumen-<版本号>-x64.dmg`。
+
+1. 双击 dmg，把 **Lumen** 图标拖进 `Applications`（应用程序）
+2. 首次打开会被 Gatekeeper 拦下，提示“无法验证开发者”——在应用程序里**右键点击 Lumen → 打开 → 再点“打开”**，之后即可正常双击启动
+3. 若右键仍被拦，可在终端执行 `xattr -dr com.apple.quarantine /Applications/Lumen.app`
+
+> 系统要求：macOS 12 及以上。
+>
+> 未做开发者签名与公证（需要 Apple 开发者账号），所以首次打开会有上面那一步提示，功能本身不受影响。
+>
+> macOS 上窗口左上角使用系统红绿灯按钮，快捷键一律用 `⌘`（如 `⌘S` 保存、`⌘B` 加粗）。
 
 ## 本地开发
 
@@ -50,6 +66,21 @@ npm test         # 运行 Markdown 解析/序列化单元测试
 ```bash
 npm run pack     # 仅生成未打包的目录 dist/win-unpacked（调试用）
 npm run dist     # 生成 Windows 安装包 dist/Lumen-Setup-<版本号>.exe
+```
+
+### macOS 安装包
+
+electron-builder 只能在 macOS 上打 mac 包（`dmg` 需要系统的 `hdiutil`），在 Windows / Linux 上交叉构建是不支持的。两种方式：
+
+**方式一：GitHub Actions 云端打包（不需要手上有 Mac）**
+
+仓库里的 `.github/workflows/build-mac.yml` 会在 GitHub 的 macOS 机器上构建 `arm64` 与 `x64` 两个 dmg/zip，并自动追加到指定 Release。推送 `v*` 标签会自动触发；也可以在 Actions 页面手动运行 “构建 macOS 安装包”，填入要追加的 Release tag。
+
+**方式二：在 Mac 上本地构建**
+
+```bash
+npm install
+npm run dist:mac   # 产出 dist/Lumen-<版本号>-arm64.dmg、-x64.dmg 及对应 zip
 ```
 
 如果下载 Electron 或 electron-builder 的构建资源（winCodeSign、NSIS 等）时网络超时，可使用国内镜像：
@@ -92,6 +123,7 @@ preload.js      预加载脚本，向页面暴露 window.qmd
 print.js        导出 PDF / HTML 用的模板与样式
 test/           Markdown 解析与序列化单元测试
 scripts/        图标生成、截图与自动化冒烟测试脚本
+.github/        macOS 安装包的云端构建工作流
 shots/          界面截图
 ```
 

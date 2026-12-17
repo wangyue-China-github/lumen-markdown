@@ -16,6 +16,7 @@ function absPath(dir, rel) {
 }
 
 contextBridge.exposeInMainWorld('qmd', {
+  platform: process.platform,
   win: {
     minimize: () => ipcRenderer.send('win:minimize'),
     toggleMaximize: () => ipcRenderer.send('win:toggle-maximize'),

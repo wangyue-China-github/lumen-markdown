@@ -1219,6 +1219,7 @@
   /* ============================ boot ============================ */
 
   async function boot() {
+    els.html.dataset.os = qmd.platform === 'darwin' ? 'mac' : 'win';
     // restore preferences
     var theme = localStorage.getItem('lumen.theme') || 'light';
     applyTheme(theme);

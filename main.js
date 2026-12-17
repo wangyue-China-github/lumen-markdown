@@ -7,6 +7,7 @@ const { buildPrintHtml, buildHtmlExport } = require('./print.js');
 
 let win = null;
 let docState = { path: null, dirty: false };
+const IS_MAC = process.platform === 'darwin';
 
 function createWindow() {
   win = new BrowserWindow({
@@ -14,10 +15,12 @@ function createWindow() {
     height: 920,
     minWidth: 920,
     minHeight: 600,
-    frame: false,
     show: false,
     backgroundColor: '#f2f5fa',
     icon: path.join(__dirname, 'assets', 'icon.png'),
+    ...(IS_MAC
+      ? { titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 16, y: 18 } }
+      : { frame: false }),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -122,6 +125,10 @@ function buildMenu() {
       ]
     }
   ];
+  if (IS_MAC) {
+    tpl.unshift({ role: 'appMenu' });
+    tpl.push({ role: 'windowMenu' });
+  }
   Menu.setApplicationMenu(Menu.buildFromTemplate(tpl));
 }
 
@@ -479,3 +486,4 @@ app.whenReady().then(() => {
 });
 
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

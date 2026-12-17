@@ -179,6 +179,11 @@ button { font-family: inherit; }
 body.maximized #win-max .ic-max { display: none; }
 body.maximized #win-max .ic-restore { display: block; }
 
+/* macOS 用系统红绿灯按钮，收起自制窗口按钮并给它让位 */
+:root[data-os="mac"] #titlebar { padding-left: 80px; }
+:root[data-os="mac"] .win-controls { display: none; }
+:root[data-os="mac"] .tb-right { padding-right: 14px; }
+
 /* ============================ layout ============================ */
 
 #body { flex: 1; display: flex; min-height: 0; position: relative; }
