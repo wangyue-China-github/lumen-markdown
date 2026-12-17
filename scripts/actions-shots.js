@@ -7,6 +7,9 @@ module.exports = async function ({ exec, shot, sleep }) {
   const out = (js) => exec(js);
   const log = (...a) => console.log('[shots]', ...a);
 
+  // welcome shots always show the outline tab, regardless of persisted prefs
+  await out(`(() => { window.__app.setSideTab('outline', false); return true; })()`);
+
   // ---------- light, top of welcome doc ----------
   await out(`(async () => {
     const app = window.__app;
