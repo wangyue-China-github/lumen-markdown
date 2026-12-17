@@ -48,11 +48,15 @@ npm run pack     # 仅生成未打包的目录 dist/win-unpacked（调试用）
 npm run dist     # 生成 Windows 安装包 dist/Lumen-Setup-<版本号>.exe
 ```
 
-如果下载 electron-builder 的构建资源（winCodeSign、NSIS）时网络超时，可使用国内镜像：
+如果下载 Electron 或 electron-builder 的构建资源（winCodeSign、NSIS 等）时网络超时，可使用国内镜像：
 
 ```bash
-ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ npm run dist
+ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ \
+ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ \
+npm run dist
 ```
+
+（Windows PowerShell 中请先分别执行 `$env:ELECTRON_MIRROR="..."` 与 `$env:ELECTRON_BUILDER_BINARIES_MIRROR="..."`，再运行 `npm run dist`。）
 
 打包配置位于 `package.json` 的 `build` 字段，应用图标为 `assets/icon.ico`（256×256）。
 
