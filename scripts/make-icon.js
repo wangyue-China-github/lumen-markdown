@@ -57,6 +57,23 @@ function dust(x, cx, cy, r, a) {
   x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
   x.restore();
 }
+// 硬边光束芯：缩到 16–32px 时仍能读出斜光条
+function core(x, ax, ay, ang, w0, w1, len, a, blur) {
+  const dx = Math.cos(ang), dy = Math.sin(ang);
+  const px = -dy, py = dx;
+  const bx = ax + dx * len, by = ay + dy * len;
+  x.save();
+  x.filter = blur > 0 ? 'blur(' + (blur * S) + 'px)' : 'none';
+  x.beginPath();
+  x.moveTo(ax + px * w0, ay + py * w0);
+  x.lineTo(bx + px * w1, by + py * w1);
+  x.lineTo(bx - px * w1, by - py * w1);
+  x.lineTo(ax - px * w0, ay - py * w0);
+  x.closePath();
+  x.fillStyle = 'rgba(255,255,255,' + a + ')';
+  x.fill();
+  x.restore();
+}
 const x = document.getElementById('c').getContext('2d');
 x.scale(S, S);
 drawBase(x);
@@ -71,14 +88,20 @@ shaft(x, 6, 44, 45 * D, 5, 20, 290, .72, 0, 7);
 shaft(x, 8, 16, 39 * D, 5, 23, 300, .64, 0, 8);
 shaft(x, 10, 66, 53 * D, 4, 15, 250, .52, 0, 8);
 shaft(x, 44, 4, 33 * D, 4, 15, 270, .46, 0, 7);
-// 亮芯
-shaft(x, 8, 38, 44 * D, 1.5, 5, 250, .85, 0, 2.4);
-shaft(x, 10, 14, 38 * D, 1.3, 5, 260, .72, 0, 2.4);
-shaft(x, 10, 58, 50 * D, 1.2, 4, 220, .60, 0, 2.4);
+// 亮芯（柔）
+shaft(x, 8, 38, 44 * D, 2.6, 6.5, 250, .80, 0, 1.6);
+shaft(x, 10, 14, 38 * D, 2.4, 6.0, 260, .70, 0, 1.6);
+shaft(x, 10, 58, 50 * D, 2.2, 5.0, 220, .58, 0, 1.6);
+shaft(x, 44, 4, 33 * D, 2.0, 5.0, 250, .50, 0, 1.6);
+// 光束芯（硬边，保证小尺寸可读）
+core(x, 8, 36, 44 * D, 1.5, 3.4, 250, .92, 0.35);
+core(x, 10, 12, 38 * D, 1.4, 3.2, 260, .84, 0.35);
+core(x, 10, 57, 50 * D, 1.2, 2.6, 220, .70, 0.35);
+core(x, 45, 5, 33 * D, 1.1, 2.4, 250, .60, 0.35);
 // 光源入口辉光
-const eg = x.createRadialGradient(14, 14, 0, 14, 14, 112);
-eg.addColorStop(0, 'rgba(255,255,255,.88)'); eg.addColorStop(.35, 'rgba(255,255,255,.30)'); eg.addColorStop(1, 'rgba(255,255,255,0)');
-x.fillStyle = eg; x.beginPath(); x.arc(14, 14, 112, 0, Math.PI * 2); x.fill();
+const eg = x.createRadialGradient(12, 12, 0, 12, 12, 74);
+eg.addColorStop(0, 'rgba(255,255,255,.72)'); eg.addColorStop(.4, 'rgba(255,255,255,.22)'); eg.addColorStop(1, 'rgba(255,255,255,0)');
+x.fillStyle = eg; x.beginPath(); x.arc(12, 12, 74, 0, Math.PI * 2); x.fill();
 // 悬浮尘埃
 dust(x, 92, 98, 1.6, .75); dust(x, 128, 136, 2.0, .65); dust(x, 150, 118, 1.2, .60);
 dust(x, 176, 174, 1.8, .55); dust(x, 70, 82, 1.1, .60); dust(x, 202, 140, 1.2, .45);
