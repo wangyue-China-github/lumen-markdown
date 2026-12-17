@@ -1243,7 +1243,7 @@
     try {
       var wp = await qmd.doc.welcomePath();
       var r = await qmd.doc.read(wp);
-      setDoc({ path: null, name: '欢迎使用 流明.md', content: r && r.content ? r.content : '# 欢迎使用 流明\n' });
+      setDoc({ path: null, name: '欢迎使用 流明.md', content: r && r.content ? r.content : '# 欢迎使用 Lumen 流明\n' });
     } catch (err) {
       setDoc({ path: null, name: '未命名.md', content: '' });
     }
