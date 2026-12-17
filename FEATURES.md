@@ -1,4 +1,4 @@
-# Lumen 功能清单
+# 流明（Lumen）功能清单
 
 ## 一、写作与编辑
 
@@ -42,6 +42,6 @@
 
 ## 五、安装与分发
 
-- Windows NSIS 安装包：中文安装向导，可选择安装目录，无需管理员权限，自动创建桌面和开始菜单快捷方式
+- Windows NSIS 安装包：中文安装向导，可选择安装目录，无需管理员权限，自动创建名为「流明」的桌面和开始菜单快捷方式
 - 可选 `win-unpacked` 免安装目录（调试用）
 - 项目已配置 `.gitignore`、README、MIT LICENSE 与 Git 仓库，可直接推送到 GitHub 并通过 Releases 分发

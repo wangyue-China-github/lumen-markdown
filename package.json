@@ -2,7 +2,7 @@
   "name": "lumen-markdown",
   "productName": "Lumen",
   "version": "1.0.0",
-  "description": "Lumen — 一个所见即所得的桌面 Markdown 编辑器",
+  "description": "流明（Lumen）— 一个所见即所得的桌面 Markdown 编辑器",
   "main": "main.js",
   "author": "wangyue",
   "license": "MIT",
@@ -48,7 +48,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Lumen",
+      "shortcutName": "流明",
       "runAfterFinish": true,
       "language": "2052",
       "installerLanguages": [

@@ -75,7 +75,7 @@
   function refreshTitle() {
     els.docName.textContent = state.name;
     els.dirtyDot.hidden = !state.dirty;
-    document.title = (state.dirty ? '● ' : '') + state.name + ' — Lumen';
+    document.title = (state.dirty ? '● ' : '') + state.name + ' — 流明';
   }
 
   function refreshSaveState() {
@@ -1243,7 +1243,7 @@
     try {
       var wp = await qmd.doc.welcomePath();
       var r = await qmd.doc.read(wp);
-      setDoc({ path: null, name: '欢迎使用 Lumen.md', content: r && r.content ? r.content : '# 欢迎使用 Lumen\n' });
+      setDoc({ path: null, name: '欢迎使用 流明.md', content: r && r.content ? r.content : '# 欢迎使用 流明\n' });
     } catch (err) {
       setDoc({ path: null, name: '未命名.md', content: '' });
     }

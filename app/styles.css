@@ -114,7 +114,8 @@ button { font-family: inherit; }
   background: linear-gradient(140deg, #5b93ff 0%, #2b6bf0 55%, #1c56d8 100%);
   box-shadow: 0 3px 10px -1px rgba(43, 107, 240, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
 }
-.brand-name { font-size: 15px; font-weight: 700; letter-spacing: .01em; color: var(--text); }
+.brand-name { font-size: 15px; font-weight: 700; letter-spacing: .02em; color: var(--text); }
+.brand-en { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin-left: -3px; margin-top: 2px; }
 .tb-divider { width: 1px; height: 16px; background: var(--border-strong); opacity: .8; flex: none; }
 .doc-title { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; color: var(--text-2); }
 #doc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30vw; }

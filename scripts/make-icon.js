@@ -1,91 +1,149 @@
 const { app, BrowserWindow } = require('electron');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
+// 流明 Lumen 图标：丁达尔效应·窗隙斜光（体积光束 + 亮芯 + 悬浮尘埃）
 const html = `<!doctype html><html style="overflow:hidden"><body style="margin:0;background:transparent;overflow:hidden">
-<canvas id="c" width="256" height="256" style="display:block"></canvas>
+<canvas id="c" width="512" height="512" style="display:block"></canvas>
 <script>
-const c = document.getElementById('c');
-const x = c.getContext('2d');
-// rounded square background
-const r = 58;
-x.beginPath();
-x.moveTo(r + 6, 6);
-x.arcTo(250, 6, 250, 250, r);
-x.arcTo(250, 250, 6, 250, r);
-x.arcTo(6, 250, 6, 6, r);
-x.arcTo(6, 6, 250, 6, r);
-x.closePath();
-const g = x.createLinearGradient(20, 10, 240, 250);
-g.addColorStop(0, '#6aa2ff');
-g.addColorStop(0.5, '#2f72f5');
-g.addColorStop(1, '#1a4fd0');
-x.fillStyle = g;
-x.fill();
-// inner top highlight
+const S = 2;
+function rrect(x, X, Y, W, H, R) {
+  x.beginPath(); x.moveTo(X + R, Y);
+  x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R);
+  x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath();
+}
+function drawBase(x) {
+  const g = x.createLinearGradient(20, 10, 236, 248);
+  g.addColorStop(0, '#74acff'); g.addColorStop(0.38, '#3d82fb');
+  g.addColorStop(0.72, '#2b6bf0'); g.addColorStop(1, '#1948c8');
+  rrect(x, 6, 6, 244, 244, 56); x.fillStyle = g; x.fill();
+  x.save(); rrect(x, 6, 6, 244, 244, 56); x.clip();
+  const hl = x.createRadialGradient(86, 26, 6, 86, 26, 220);
+  hl.addColorStop(0, 'rgba(255,255,255,.42)'); hl.addColorStop(.55, 'rgba(255,255,255,.08)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = hl; x.fillRect(0, 0, 256, 256);
+  const sh = x.createRadialGradient(128, 262, 20, 128, 262, 170);
+  sh.addColorStop(0, 'rgba(8,24,96,.38)'); sh.addColorStop(1, 'rgba(8,24,96,0)');
+  x.fillStyle = sh; x.fillRect(0, 0, 256, 256);
+  x.restore();
+  rrect(x, 7.5, 7.5, 241, 241, 55);
+  x.strokeStyle = 'rgba(255,255,255,.30)'; x.lineWidth = 3; x.stroke();
+}
+function shaft(x, ax, ay, ang, w0, w1, len, a0, a1, blur) {
+  const dx = Math.cos(ang), dy = Math.sin(ang);
+  const px = -dy, py = dx;
+  const bx = ax + dx * len, by = ay + dy * len;
+  x.save();
+  x.filter = 'blur(' + (blur * S) + 'px)';
+  x.beginPath();
+  x.moveTo(ax + px * w0, ay + py * w0);
+  x.lineTo(bx + px * w1, by + py * w1);
+  x.lineTo(bx - px * w1, by - py * w1);
+  x.lineTo(ax - px * w0, ay - py * w0);
+  x.closePath();
+  const g = x.createLinearGradient(ax, ay, bx, by);
+  g.addColorStop(0, 'rgba(255,255,255,' + a0 + ')');
+  g.addColorStop(.3, 'rgba(255,255,255,' + (a0 * .72 + a1 * .28) + ')');
+  g.addColorStop(.65, 'rgba(255,255,255,' + (a0 * .3 + a1 * .7) + ')');
+  g.addColorStop(1, 'rgba(255,255,255,' + a1 + ')');
+  x.fillStyle = g;
+  x.fill();
+  x.restore();
+}
+function dust(x, cx, cy, r, a) {
+  x.save();
+  x.filter = 'blur(' + (0.7 * S) + 'px)';
+  x.fillStyle = 'rgba(255,255,255,' + a + ')';
+  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+  x.restore();
+}
+const x = document.getElementById('c').getContext('2d');
+x.scale(S, S);
+drawBase(x);
 x.save();
-x.clip();
-const hl = x.createRadialGradient(90, 30, 10, 90, 30, 220);
-hl.addColorStop(0, 'rgba(255,255,255,.34)');
-hl.addColorStop(1, 'rgba(255,255,255,0)');
-x.fillStyle = hl;
-x.fillRect(0, 0, 256, 140);
+rrect(x, 6, 6, 244, 244, 56); x.clip();
+const D = Math.PI / 180;
+const hz = x.createRadialGradient(70, 64, 10, 140, 140, 250);
+hz.addColorStop(0, 'rgba(255,255,255,.26)'); hz.addColorStop(.5, 'rgba(255,255,255,.09)'); hz.addColorStop(1, 'rgba(255,255,255,0)');
+x.fillStyle = hz; x.fillRect(0, 0, 256, 256);
+// 从左上方斜射入的宽光束
+shaft(x, 6, 44, 45 * D, 5, 20, 290, .72, 0, 7);
+shaft(x, 8, 16, 39 * D, 5, 23, 300, .64, 0, 8);
+shaft(x, 10, 66, 53 * D, 4, 15, 250, .52, 0, 8);
+shaft(x, 44, 4, 33 * D, 4, 15, 270, .46, 0, 7);
+// 亮芯
+shaft(x, 8, 38, 44 * D, 1.5, 5, 250, .85, 0, 2.4);
+shaft(x, 10, 14, 38 * D, 1.3, 5, 260, .72, 0, 2.4);
+shaft(x, 10, 58, 50 * D, 1.2, 4, 220, .60, 0, 2.4);
+// 光源入口辉光
+const eg = x.createRadialGradient(14, 14, 0, 14, 14, 112);
+eg.addColorStop(0, 'rgba(255,255,255,.88)'); eg.addColorStop(.35, 'rgba(255,255,255,.30)'); eg.addColorStop(1, 'rgba(255,255,255,0)');
+x.fillStyle = eg; x.beginPath(); x.arc(14, 14, 112, 0, Math.PI * 2); x.fill();
+// 悬浮尘埃
+dust(x, 92, 98, 1.6, .75); dust(x, 128, 136, 2.0, .65); dust(x, 150, 118, 1.2, .60);
+dust(x, 176, 174, 1.8, .55); dust(x, 70, 82, 1.1, .60); dust(x, 202, 140, 1.2, .45);
 x.restore();
-// Lumen mark
-x.strokeStyle = '#ffffff';
-x.lineWidth = 20;
-x.lineCap = 'round';
-x.lineJoin = 'round';
-x.beginPath();
-x.moveTo(62, 196);
-x.lineTo(128, 52);
-x.lineTo(194, 196);
-x.stroke();
-x.beginPath();
-x.moveTo(92, 146);
-x.lineTo(164, 146);
-x.stroke();
-// glow dot
-const dg = x.createRadialGradient(128, 56, 0, 128, 56, 34);
-dg.addColorStop(0, 'rgba(255,255,255,.9)');
-dg.addColorStop(1, 'rgba(255,255,255,0)');
-x.fillStyle = dg;
-x.beginPath();
-x.arc(128, 56, 34, 0, Math.PI * 2);
-x.fill();
 </script></body></html>`;
 
+// Multi-size ICO container with PNG-compressed entries (Vista+).
+function buildIco(img) {
+  const sizes = [256, 128, 64, 48, 32, 16];
+  const pngs = sizes.map((s) => img.resize({ width: s, height: s, quality: 'best' }).toPNG());
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(sizes.length, 4);
+  const dir = Buffer.alloc(16 * sizes.length);
+  let offset = 6 + 16 * sizes.length;
+  sizes.forEach((s, i) => {
+    const o = i * 16;
+    dir.writeUInt8(s === 256 ? 0 : s, o);
+    dir.writeUInt8(s === 256 ? 0 : s, o + 1);
+    dir.writeUInt8(0, o + 2);
+    dir.writeUInt8(0, o + 3);
+    dir.writeUInt16LE(1, o + 4);
+    dir.writeUInt16LE(32, o + 6);
+    dir.writeUInt32LE(pngs[i].length, o + 8);
+    dir.writeUInt32LE(offset, o + 12);
+    offset += pngs[i].length;
+  });
+  return Buffer.concat([header, dir].concat(pngs));
+}
+
+app.on('window-all-closed', () => {});
 app.whenReady().then(async () => {
+  const tmpHtml = path.join(os.tmpdir(), 'lumen-icon-' + Date.now() + '.html');
   const win = new BrowserWindow({
-    width: 256, height: 256, show: false, frame: false, transparent: true,
+    width: 512, height: 512, show: false, frame: false, transparent: true,
+    backgroundColor: '#00000000', useContentSize: true,
     webPreferences: { offscreen: false }
   });
-  await win.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html));
-  await new Promise((r) => setTimeout(r, 500));
-  const img = await win.webContents.capturePage();
+  fs.writeFileSync(tmpHtml, html, 'utf8');
+  await win.loadFile(tmpHtml);
+  await new Promise((r) => setTimeout(r, 700));
+  let img = null;
+  for (let i = 0; i < 8; i++) {
+    try { img = await win.webContents.capturePage(); break; } catch (e) { await new Promise((r) => setTimeout(r, 400)); }
+  }
+  fs.unlinkSync(tmpHtml);
+  if (!img || img.isEmpty()) {
+    console.error('icon capture failed');
+    app.exit(1);
+    return;
+  }
+
   const outDir = path.join(__dirname, '..', 'assets');
   fs.mkdirSync(outDir, { recursive: true });
-  const out = path.join(outDir, 'icon.png');
-  fs.writeFileSync(out, img.toPNG());
-  console.log('icon saved', out, img.getSize());
 
-  // 256px PNG wrapped in an ICO container (Vista+ PNG-compressed icon)
-  const png = img.resize({ width: 256, height: 256, quality: 'best' }).toPNG();
-  const ico = Buffer.alloc(6 + 16);
-  ico.writeUInt16LE(0, 0);            // reserved
-  ico.writeUInt16LE(1, 2);            // type: icon
-  ico.writeUInt16LE(1, 4);            // image count
-  ico.writeUInt8(0, 6);               // width 0 => 256
-  ico.writeUInt8(0, 7);               // height 0 => 256
-  ico.writeUInt8(0, 8);               // palette
-  ico.writeUInt8(0, 9);               // reserved
-  ico.writeUInt16LE(1, 10);           // planes
-  ico.writeUInt16LE(32, 12);          // bit count
-  ico.writeUInt32LE(png.length, 14);  // image bytes
-  ico.writeUInt32LE(22, 18);          // image offset
+  const png512 = img.resize({ width: 512, height: 512, quality: 'best' }).toPNG();
+  const pngPath = path.join(outDir, 'icon.png');
+  fs.writeFileSync(pngPath, png512);
+  console.log('png saved', pngPath, img.getSize());
+
+  const ico = buildIco(img);
   const icoPath = path.join(outDir, 'icon.ico');
-  fs.writeFileSync(icoPath, Buffer.concat([ico, png]));
-  console.log('ico saved', icoPath);
+  fs.writeFileSync(icoPath, ico);
+  console.log('ico saved', icoPath, ico.length, 'bytes (256/128/64/48/32/16)');
 
   app.exit(0);
 });

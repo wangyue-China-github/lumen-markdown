@@ -1,8 +1,10 @@
-# Lumen
+# 流明（Lumen）
 
 一款所见即所得的桌面 Markdown 编辑器：你看到的排版，就是最终保存的 Markdown。没有预览分屏，没有杂乱的符号，只有文字与思路。
 
-![Lumen 主界面](shots/01-welcome.png)
+<img src="assets/icon.png" width="96" alt="流明图标">
+
+![流明主界面](shots/01-welcome.png)
 
 ## 功能特性
 
@@ -25,7 +27,7 @@
 
 1. 下载 `Lumen-Setup-<版本号>.exe`
 2. 双击运行，按向导选择安装位置（默认安装到当前用户目录，无需管理员权限）
-3. 安装完成后会自动创建桌面快捷方式并启动 Lumen
+3. 安装完成后会自动创建桌面快捷方式并启动流明
 
 > 系统要求：Windows 10 / 11（64 位）。
 >
@@ -58,7 +60,7 @@ npm run dist
 
 （Windows PowerShell 中请先分别执行 `$env:ELECTRON_MIRROR="..."` 与 `$env:ELECTRON_BUILDER_BINARIES_MIRROR="..."`，再运行 `npm run dist`。）
 
-打包配置位于 `package.json` 的 `build` 字段，应用图标为 `assets/icon.ico`（256×256）。
+打包配置位于 `package.json` 的 `build` 字段，应用图标为 `assets/icon.ico`（方案 1E「丁达尔·窗隙斜光」，内含 256 / 128 / 64 / 48 / 32 / 16 六种尺寸，由 `scripts/make-icon.js` 生成）。
 
 ## 常用快捷键
 
@@ -87,7 +89,7 @@ main.js         Electron 主进程（窗口、菜单、文件读写、导出 PDF
 preload.js      预加载脚本，向页面暴露 window.qmd
 print.js        导出 PDF / HTML 用的模板与样式
 test/           Markdown 解析与序列化单元测试
-scripts/        截图与自动化冒烟测试脚本
+scripts/        图标生成、截图与自动化冒烟测试脚本
 shots/          界面截图
 ```
 

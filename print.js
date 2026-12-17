@@ -60,7 +60,7 @@ function buildDocumentHtml(opts, extraCss) {
   return '<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<meta name="generator" content="Lumen">\n' +
-    '<title>' + escapeHtml(opts.title || 'Lumen') + '</title>\n' +
+    '<title>' + escapeHtml(opts.title || '流明') + '</title>\n' +
     base + '\n<style>\n' + css + '\n</style>\n<style>' + extraCss + '</style>\n' +
     '</head>\n<body>\n<div id="editor">' + (opts.html || '') + '</div>\n</body>\n</html>\n';
 }

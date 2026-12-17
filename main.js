@@ -44,7 +44,7 @@ function createWindow() {
         buttons: ['保存并退出', '不保存', '取消'],
         defaultId: 0,
         cancelId: 2,
-        title: 'Lumen',
+        title: '流明',
         message: '文档尚未保存，是否先保存？'
       });
       if (choice === 2) return;
@@ -245,7 +245,7 @@ async function renderPdf(payload, target) {
   const source = payload.html || '';
   const html = buildPrintHtml({
     html: source,
-    title: payload.title || 'Lumen',
+    title: payload.title || '流明',
     baseDir: payload.baseDir || ''
   });
   const visibleText = source.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\u200b/g, '').trim().length;
@@ -333,7 +333,7 @@ ipcMain.handle('export:html', async (_e, payload) => {
     const body = await inlineLocalImages(sanitizeExportHtml((payload && payload.html) || ''));
     const html = buildHtmlExport({
       html: body,
-      title: (payload && payload.title) || 'Lumen',
+      title: (payload && payload.title) || '流明',
       baseDir: (payload && payload.baseDir) || ''
     });
     await fsp.writeFile(target, html, 'utf8');
