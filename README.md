@@ -2,6 +2,8 @@
 
 一款所见即所得的桌面 Markdown 编辑器：你看到的排版，就是最终保存的 Markdown。没有预览分屏，没有杂乱的符号，只有文字与思路。
 
+名字与图标的寓意见 [BRANDING.md](BRANDING.md)，完整功能清单见 [FEATURES.md](FEATURES.md)。
+
 <img src="assets/icon.png" width="96" alt="流明图标">
 
 ![流明主界面](shots/01-welcome.png)
